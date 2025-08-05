@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>公司文件收发管理系统</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2980b9;
+            --success-color: #2ecc71;
+            --danger-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+            --gray-color: #95a5a6;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            margin-left: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            height: fit-content;
+        }
+        
+        .sidebar-menu {
+            list-style: none;
+        }
+        
+        .sidebar-menu li {
+            margin-bottom: 10px;
+        }
+        
+        .sidebar-menu a {
+            display: block;
+            padding: 10px 15px;
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .sidebar-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .main-content {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: var(--dark-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+        }
+        
+        .record-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        input[type="text"],
+        input[type="date"],
+        input[type="datetime-local"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .radio-group input {
+            margin: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+        
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .status {
+            font-weight: 500;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .in {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+        
+        .out {
+            color: var(--success-color);
+            font-weight: 500;
+        }
+        
+        .action-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+        
+        .view {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .edit {
+            background-color: var(--gray-color);
+            color: white;
+        }
+        
+        .delete {
+            background-color: var(--danger-color);
+            color: white;
+        }
+        
+        .action-btn:hover {
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">文件收发管理系统</div>
+            <div class="user-info">
+                <span>管理员</span>
+                <div class="user-avatar">A</div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container dashboard">
+        <aside class="sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i>📊</i> 文件看板</a></li>
+                <li><a href="#"><i>📥</i> 收文登记</a></li>
+                <li><a href="#"><i>📤</i> 发文登记</a></li>
+                <li><a href="#"><i>🔍</i> 文件查询</a></li>
+                <li><a href="#"><i>📈</i> 统计分析</a></li>
+                <li><a href="#"><i>⚙️</i> 系统设置</a></li>
+            </ul>
+        </aside>
+        
+        <main class="main-content">
+            <div class="page-header">
+                <h1 class="page-title">文件收发记录</h1>
+                <a href="#" class="btn">+ 新增记录</a>
+            </div>
+            
+            <div class="record-form">
+                <h2>文件收发登记</h2>
+                <form id="documentForm">
+                    <div class="form-group">
+                        <label>文件类型</label>
+                        <select id="docType" required>
+                            <option value="">-- 请选择 --</option>
+                            <option value="contract">合同</option>
+                            <option value="report">报告</option>
+                            <option value="notice">通知</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>收发类型</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="ioType" value="in" checked> 收文</label>
+                                <label><input type="radio" name="ioType" value="out"> 发文</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>文件编号</label>
+                            <input type="text" id="docNumber" required placeholder="如：HT-2023-001">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>文件名称</label>
+                        <input type="text" id="docName" required placeholder="输入文件完整名称">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>收发日期</label>
+                            <input type="datetime-local" id="ioDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>经办人</label>
+                            <input type="text" id="operator" required placeholder="输入经办人姓名">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>来源/去向单位</label>
+                        <input type="text" id="counterparty" required placeholder="输入对方单位名称">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>文件状态</label>
+                        <select id="docStatus" required>
+                            <option value="pending">待处理</option>
+                            <option value="processing">处理中</option>
+                            <option value="completed">已完成</option>
+                            <option value="archived">已归档</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>备注信息</label>
+                        <textarea id="remarks" rows="3" placeholder="可输入文件简要内容或处理要求"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>附件上传</label>
+                        <input type="file" id="attachment">
+                    </div>
+                    
+                    <div class="form-group" style="margin-top: 30px;">
+                        <button type="submit" class="btn" style="padding: 12px 30px;">保存记录</button>
+                        <button type="reset" class="btn btn-danger" style="margin-left: 15px;">重置表单</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="records-list" style="margin-top: 50px;">
+                <h2>最近文件记录</h2>
+                <table id="recordsTable">
+                    <thead>
+                        <tr>
+                            <th>文件编号</th>
+                            <th>文件名称</th>
+                            <th>类型</th>
+                            <th>收发</th>
+                            <th>日期</th>
+                            <th>经办人</th>
+                            <th>来源/去向</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>HT-2023-001</td>
+                            <td>技术服务合同</td>
+                            <td>合同</td>
+                            <td class="in">收文</td>
+                            <td>2023-05-10 14:30</td>
+                            <td>张三</td>
+                            <td>XX科技有限公司</td>
+                            <td class="status completed">已完成</td>
+                            <td>
+                                <button class="action-btn view">查看</button>
+                                <button class="action-btn edit">编辑</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>BG-2023-015</td>
+                            <td>2023年第一季度财务报告</td>
+                            <td>报告</td>
+                            <td class="out">发文</td>
+                            <td>2023-04-05 09:15</td>
+                            <td>李四</td>
+                            <td>财务部</td>
+                            <td class="status completed">已完成</td>
+                            <td>
+                                <button class="action-btn view">查看</button>
+                                <button class="action-btn edit">编辑</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>TZ-2023-042</td>
+                            <td>关于端午节放假安排的通知</td>
+                            <td>通知</td>
+                            <td class="out">发文</td>
+                            <td>2023-06-15 16:45</td>
+                            <td>王五</td>
+                            <td>全体员工</td>
+                            <td class="status completed">已完成</td>
+                            <td>
+                                <button class="action-btn view">查看</button>
+                                <button class="action-btn edit">编辑</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>HT-2023-008</td>
+                            <td>办公用品采购合同</td>
+                            <td>合同</td>
+                            <td class="in">收文</td>
+                            <td>2023-07-20 11:20</td>
+                            <td>赵六</td>
+                            <td>办公用品供应商</td>
+                            <td class="status pending">处理中</td>
+                            <td>
+                                <button class="action-btn view">查看</button>
+                                <button class="action-btn edit">编辑</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    
+    <script>
+        // 这里可以添加JavaScript功能
+        document.getElementById('documentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('文件记录已保存！');
+            // 实际应用中这里应该有AJAX请求将数据发送到服务器
+        });
+        
+        // 为操作按钮添加事件监听
+        document.querySelectorAll('.action-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const action = this.classList.contains('view') ? '查看' : 
+                              this.classList.contains('edit') ? '编辑' : '删除';
+                const docNumber = this.closest('tr').querySelector('td').textContent;
+                alert(`您点击了${action}操作，文件编号: ${docNumber}`);
+            });
+        });
+    </script>
+</body>
+</html>
